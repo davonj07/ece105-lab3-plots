@@ -14,6 +14,7 @@ Usage
 # Use NumPy-style docstring with Parameters and Returns sections.
 
 import numpy as np
+import matplotlib.pyplot as plt
 
 
 def generate_data(seed):
@@ -158,3 +159,36 @@ def plot_boxplot(sensor_a, sensor_b, ax):
     ax.grid(True, axis="y", alpha=0.25)
 
     return None
+
+# Create main() that generates data, creates a 1x3 subplot figure,
+# calls each plot function, adjusts layout, and saves as sensor_analysis.png
+# at 150 DPI with tight bounding box.
+
+
+def main():
+    """Generate synthetic sensor data and create publication-quality plots.
+
+    This function generates reproducible sensor data, creates a 1x3 subplot
+    figure displaying scatter, histogram, and box plot visualizations, and
+    saves the figure as a PNG file at 150 DPI with tight layout.
+
+    Returns
+    -------
+    None
+    """
+    seed = 8811
+    sensor_a, sensor_b, timestamps = generate_data(seed)
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+
+    plot_scatter(sensor_a, sensor_b, timestamps, axes[0])
+    plot_histogram(sensor_a, sensor_b, axes[1])
+    plot_boxplot(sensor_a, sensor_b, axes[2])
+
+    plt.tight_layout()
+    plt.savefig("sensor_analysis.png", dpi=150, bbox_inches="tight")
+    plt.close()
+
+
+if __name__ == "__main__":
+    main()
