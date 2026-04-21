@@ -83,3 +83,78 @@ def plot_scatter(sensor_a, sensor_b, timestamps, ax):
     ax.grid(True, alpha=0.25)
 
     return None
+
+# Create plot_histogram(sensor_a, sensor_b, ax) that draws the histogram
+# from the notebook onto the given Axes object. NumPy-style docstring. 
+# Modifies ax in place, returns None.
+
+
+def plot_histogram(sensor_a, sensor_b, ax):
+    """Draw overlaid temperature histograms for Sensor A and Sensor B.
+
+    Parameters
+    ----------
+    sensor_a : numpy.ndarray
+        Array of shape (200,) with Sensor A temperature readings in C.
+    sensor_b : numpy.ndarray
+        Array of shape (200,) with Sensor B temperature readings in C.
+    ax : matplotlib.axes.Axes
+        Existing Matplotlib Axes object to draw on. This object is modified
+        in place.
+
+    Returns
+    -------
+    None
+        This function does not return a value; it mutates ``ax``.
+    """
+    ax.hist(sensor_a, bins=30, alpha=0.5, color="blue", label="Sensor A")
+    ax.hist(sensor_b, bins=30, alpha=0.5, color="orange", label="Sensor B")
+
+    mean_a = np.mean(sensor_a)
+    mean_b = np.mean(sensor_b)
+    ax.axvline(mean_a, color="blue", linestyle="--", linewidth=2, label=f"Sensor A Mean: {mean_a:.2f} C")
+    ax.axvline(mean_b, color="orange", linestyle="--", linewidth=2, label=f"Sensor B Mean: {mean_b:.2f} C")
+
+    ax.set_xlabel("Temperature (C)")
+    ax.set_ylabel("Count")
+    ax.set_title("Temperature Distribution of Sensor A and Sensor B")
+    ax.legend()
+    ax.grid(True, alpha=0.25)
+
+    return None
+
+# Create plot_boxplot(sensor_a, sensor_b, ax) that draws the box plot from the notebook onto the given Axes object. 
+# NumPy-style docstring. 
+# Modifies ax in place, returns None.  
+
+
+def plot_boxplot(sensor_a, sensor_b, ax):
+    """Draw a box plot comparing Sensor A and Sensor B temperatures.
+
+    Parameters
+    ----------
+    sensor_a : numpy.ndarray
+        Array of shape (200,) with Sensor A temperature readings in C.
+    sensor_b : numpy.ndarray
+        Array of shape (200,) with Sensor B temperature readings in C.
+    ax : matplotlib.axes.Axes
+        Existing Matplotlib Axes object to draw on. This object is modified
+        in place.
+
+    Returns
+    -------
+    None
+        This function does not return a value; it mutates ``ax``.
+    """
+    box = ax.boxplot([sensor_a, sensor_b], labels=["Sensor A", "Sensor B"], patch_artist=True)
+
+    colors = ["blue", "orange"]
+    for patch, color in zip(box["boxes"], colors):
+        patch.set_facecolor(color)
+        patch.set_alpha(0.5)
+
+    ax.set_ylabel("Temperature (C)")
+    ax.set_title("Sensor Temperature Box Plot")
+    ax.grid(True, axis="y", alpha=0.25)
+
+    return None
