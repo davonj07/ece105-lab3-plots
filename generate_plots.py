@@ -168,9 +168,10 @@ def plot_boxplot(sensor_a, sensor_b, ax):
 def main():
     """Generate synthetic sensor data and create publication-quality plots.
 
-    This function generates reproducible sensor data, creates a 1x3 subplot
-    figure displaying scatter, histogram, and box plot visualizations, and
-    saves the figure as a PNG file at 150 DPI with tight layout.
+    This function generates reproducible sensor data, creates a 2x2 subplot
+    figure displaying scatter, histogram, and box plot visualizations, with
+    the fourth cell left blank. The figure is saved as a PNG file at 150 DPI
+    with tight layout.
 
     Returns
     -------
@@ -179,11 +180,16 @@ def main():
     seed = 8811
     sensor_a, sensor_b, timestamps = generate_data(seed)
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    fig, axes = plt.subplots(2, 2, figsize=(12, 10))
 
-    plot_scatter(sensor_a, sensor_b, timestamps, axes[0])
-    plot_histogram(sensor_a, sensor_b, axes[1])
-    plot_boxplot(sensor_a, sensor_b, axes[2])
+    plot_scatter(sensor_a, sensor_b, timestamps, axes[0, 0])
+    plot_histogram(sensor_a, sensor_b, axes[0, 1])
+    plot_boxplot(sensor_a, sensor_b, axes[1, 0])
+    
+    axes[1, 1].text(0.5, 0.5, "[INTENTIONALLY LEFT BLANK.]", 
+                    ha="center", va="center", fontsize=12, 
+                    transform=axes[1, 1].transAxes)
+    axes[1, 1].axis("off")
 
     plt.tight_layout()
     plt.savefig("sensor_analysis.png", dpi=150, bbox_inches="tight")
